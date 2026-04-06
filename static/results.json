@@ -1,0 +1,21 @@
+{
+  "accuracy": 0.8438,
+  "precision": 0.8205,
+  "recall": 0.64,
+  "total_employees": 800,
+  "attrition_rate": 31.5,
+  "avg_salary": 9032.0,
+  "avg_age": 40.9,
+  "avg_satisfaction": 2.44,
+  "avg_anciennete": 14.4,
+  "cm": [
+    [
+      103,
+      7
+    ],
+    [
+      18,
+      32
+    ]
+  ]
+}

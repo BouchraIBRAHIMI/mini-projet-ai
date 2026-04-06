@@ -1,0 +1,20 @@
+{
+  "departements": [
+    "Finance",
+    "IT",
+    "Marketing",
+    "Opérations",
+    "RH"
+  ],
+  "educations": [
+    "Bac",
+    "Bac+2",
+    "Bac+3",
+    "Bac+5"
+  ],
+  "voyages": [
+    "Jamais",
+    "Rarement",
+    "Souvent"
+  ]
+}

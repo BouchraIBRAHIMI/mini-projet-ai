@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Analytics IA — IBRAHIMI BOUCHRA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #1565C0;
+      --primary-dk:#0D47A1;
+      --accent:    #C62828;
+      --green:     #2E7D32;
+      --orange:    #E65100;
+      --bg:        #F0F4F8;
+      --surface:   #FFFFFF;
+      --text:      #212121;
+      --muted:     #757575;
+      --border:    #DEE2E6;
+      --radius:    10px;
+      --shadow:    0 2px 12px rgba(0,0,0,.10);
+    }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--primary-dk) 0%, var(--primary) 100%);
+      color: #fff; padding: 20px 32px;
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    header .logo { font-size: 2rem; }
+    header h1 { font-size: 1.5rem; font-weight: 700; }
+    header p  { font-size: .85rem; opacity: .85; margin-top: 2px; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex; gap: 4px; padding: 12px 32px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    nav button {
+      padding: 8px 18px; border: none; border-radius: 20px;
+      cursor: pointer; font-size: .88rem; font-weight: 500;
+      background: transparent; color: var(--muted); transition: all .2s;
+    }
+    nav button.active, nav button:hover {
+      background: var(--primary); color: #fff;
+    }
+
+    /* ── Main ── */
+    main { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── KPI Cards ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .kpi-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+      transition: transform .2s;
+    }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-card.accent { border-left-color: var(--accent); }
+    .kpi-card.green  { border-left-color: var(--green); }
+    .kpi-card.orange { border-left-color: var(--orange); }
+    .kpi-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    .kpi-value { font-size: 1.9rem; font-weight: 700; color: var(--primary); }
+    .kpi-card.accent .kpi-value { color: var(--accent); }
+    .kpi-card.green  .kpi-value { color: var(--green); }
+    .kpi-card.orange .kpi-value { color: var(--orange); }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--primary-dk); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+
+    /* ── Charts grid ── */
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px; }
+    .chart-card { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .chart-card h3 { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+    .chart-card img { width: 100%; height: auto; border-radius: 6px; }
+
+    /* ── Metrics ── */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .metric-box { background: var(--bg); border-radius: 8px; padding: 20px; text-align: center; border: 1px solid var(--border); }
+    .metric-box .m-label { font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+    .metric-box .m-value { font-size: 2rem; font-weight: 800; }
+    .metric-box.acc .m-value  { color: var(--green); }
+    .metric-box.prec .m-value { color: var(--primary); }
+    .metric-box.rec .m-value  { color: var(--orange); }
+
+    /* ── Form ── */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 7px;
+      font-size: .9rem; transition: border-color .2s; background: var(--surface);
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(21,101,192,.12); }
+
+    .btn-predict {
+      padding: 12px 36px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .btn-predict:hover { background: var(--primary-dk); transform: translateY(-1px); }
+
+    .result-box {
+      display: none; margin-top: 20px; padding: 20px 24px;
+      border-radius: 10px; animation: fadeIn .4s ease;
+    }
+    .result-box.show { display: flex; gap: 16px; align-items: center; }
+    .result-box.low  { background: #E8F5E9; border: 2px solid var(--green); }
+    .result-box.high { background: #FFEBEE; border: 2px solid var(--accent); }
+    .result-icon { font-size: 2.5rem; }
+    .result-text h3 { font-size: 1.2rem; font-weight: 700; }
+    .result-text p  { font-size: .9rem; margin-top: 4px; color: var(--muted); }
+
+    .result-box.low  .result-text h3 { color: var(--green); }
+    .result-box.high .result-text h3 { color: var(--accent); }
+
+    /* ── Info box ── */
+    .info-box { background: #E3F2FD; border-left: 4px solid var(--primary); border-radius: 6px; padding: 14px 18px; margin-bottom: 16px; font-size: .9rem; color: #1565C0; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .charts-grid  { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.15rem; }
+    }
+
+    /* ── Dataset table ── */
+    #ds-table th {
+      background: var(--primary); color: #fff; padding: 8px 10px;
+      text-align: left; font-size: .78rem; white-space: nowrap; position: sticky; top: 0;
+    }
+    #ds-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    #ds-table tr:hover td { background: #E3F2FD; }
+    #ds-table td.depart-1 { color: var(--accent); font-weight: 700; }
+    #ds-table td.depart-0 { color: var(--green);  font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📊</div>
+  <div>
+    <h1>Application d'Analyse RH — Intelligence Artificielle</h1>
+    <p>IBRAHIMI BOUCHRA &nbsp;|&nbsp; Module IA &amp; ML &nbsp;|&nbsp; 2e année Développement Informatique</p>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('dashboard', this)">🏠 Tableau de bord</button>
+  <button onclick="showSection('visualisation', this)">📈 Visualisations</button>
+  <button onclick="showSection('modele', this)">🤖 Modèle ML</button>
+  <button onclick="showSection('prediction', this)">🔮 Prédiction</button>
+  <button onclick="showSection('dataset', this)">🗄️ Dataset</button>
+</nav>
+
+<main>
+
+  <!-- ─── DASHBOARD ─── -->
+  <section id="dashboard" class="section active">
+    <div class="info-box">
+      📌 <strong>Objectif :</strong> Prédire le risque d'attrition (départ volontaire) des employés grâce à l'apprentissage automatique, et aider les équipes RH à prendre des décisions proactives.
+    </div>
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card"><div class="kpi-label">Total Employés</div><div class="kpi-value" id="kpi-total">—</div></div>
+      <div class="kpi-card accent"><div class="kpi-label">Taux d'Attrition</div><div class="kpi-value" id="kpi-attrition">—</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Salaire Moyen</div><div class="kpi-value" id="kpi-salary">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Âge Moyen</div><div class="kpi-value" id="kpi-age">—</div></div>
+      <div class="kpi-card orange"><div class="kpi-label">Satisfaction Moy.</div><div class="kpi-value" id="kpi-satisf">—</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Accuracy ML</div><div class="kpi-value" id="kpi-acc">—</div></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Description du projet</h2>
+      <p style="line-height:1.7;color:#424242;">
+        Cette application utilise un algorithme de <strong>Random Forest (classification)</strong> pour analyser les données RH d'une entreprise et prédire quels employés sont susceptibles de quitter l'organisation.
+        <br><br>
+        Le dataset simulé contient <strong>800 observations</strong> avec 12 variables explicatives numériques et catégorielles (âge, ancienneté, salaire, satisfaction au travail, heures supplémentaires, etc.) et une variable cible binaire : <em>Départ (1 = parti, 0 = resté)</em>.
+        <br><br>
+        <strong>Technologies utilisées :</strong> Python · Pandas · NumPy · Scikit-learn · Matplotlib · HTML/CSS/JS
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── VISUALISATIONS ─── -->
+  <section id="visualisation" class="section">
+    <div class="charts-grid">
+      <div class="chart-card"><h3>📊 Distribution de l'Âge</h3><img src="charts/hist_age.png" alt="Histogramme âge"/></div>
+      <div class="chart-card"><h3>💰 Distribution des Salaires</h3><img src="charts/hist_salaire.png" alt="Histogramme salaire"/></div>
+      <div class="chart-card"><h3>🔵 Âge vs Salaire (Attrition)</h3><img src="charts/scatter_age_salaire.png" alt="Scatter plot"/></div>
+      <div class="chart-card"><h3>📦 Satisfaction vs Départ</h3><img src="charts/boxplot_satisfaction.png" alt="Boxplot"/></div>
+      <div class="chart-card"><h3>🏢 Taux d'Attrition par Département</h3><img src="charts/bar_attrition_dept.png" alt="Bar chart"/></div>
+      <div class="chart-card"><h3>🔥 Matrice de Corrélation</h3><img src="charts/correlation_matrix.png" alt="Corrélation"/></div>
+    </div>
+  </section>
+
+  <!-- ─── MODÈLE ML ─── -->
+  <section id="modele" class="section">
+    <div class="card">
+      <h2>🤖 Algorithme : Random Forest Classifier</h2>
+      <p style="line-height:1.75;color:#424242;margin-bottom:16px;">
+        Le modèle <strong>Random Forest</strong> est un ensemble d'arbres de décision entraînés en parallèle. Il est idéal pour ce problème de <em>classification binaire</em> car il gère bien les variables mixtes (numériques + catégorielles) et est robuste au surapprentissage. La séparation train/test est de <strong>80% / 20%</strong> avec stratification.
+      </p>
+      <div class="metrics-grid" id="metricsGrid">
+        <div class="metric-box acc"><div class="m-label">Accuracy</div><div class="m-value" id="m-acc">—</div></div>
+        <div class="metric-box prec"><div class="m-label">Precision</div><div class="m-value" id="m-prec">—</div></div>
+        <div class="metric-box rec"><div class="m-label">Recall</div><div class="m-value" id="m-rec">—</div></div>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><h3>🧩 Matrice de Confusion</h3><img src="charts/confusion_matrix.png" alt="Confusion matrix"/></div>
+      <div class="chart-card"><h3>⭐ Importance des Variables</h3><img src="charts/feature_importance.png" alt="Feature importance"/></div>
+    </div>
+  </section>
+
+  <!-- ─── PRÉDICTION ─── -->
+  <section id="prediction" class="section">
+    <div class="card">
+      <h2>🔮 Prédiction du Risque d'Attrition</h2>
+      <p style="color:var(--muted);margin-bottom:20px;font-size:.9rem;">Remplissez les informations d'un employé pour estimer son risque de départ.</p>
+
+      <div class="form-grid">
+        <div class="form-group"><label>Âge</label><input type="number" id="f-age" min="18" max="65" value="32" placeholder="32"/></div>
+        <div class="form-group"><label>Ancienneté (années)</label><input type="number" id="f-anc" min="0" max="40" value="3" placeholder="3"/></div>
+        <div class="form-group"><label>Salaire mensuel (MAD)</label><input type="number" id="f-sal" min="1500" max="30000" value="4500" placeholder="4500"/></div>
+        <div class="form-group"><label>Heures supplémentaires/mois</label><input type="number" id="f-hs" min="0" max="60" value="20" placeholder="20"/></div>
+        <div class="form-group"><label>Satisfaction au travail (1–4)</label><input type="number" id="f-sat" min="1" max="4" value="2" placeholder="2"/></div>
+        <div class="form-group"><label>Satisfaction environnement (1–4)</label><input type="number" id="f-satE" min="1" max="4" value="2" placeholder="2"/></div>
+        <div class="form-group"><label>Note de performance (1–4)</label><input type="number" id="f-perf" min="1" max="4" value="3" placeholder="3"/></div>
+        <div class="form-group"><label>Nombre de formations</label><input type="number" id="f-form" min="0" max="10" value="2" placeholder="2"/></div>
+        <div class="form-group"><label>Département</label>
+          <select id="f-dept">
+            <option>Finance</option><option>IT</option><option>RH</option><option>Marketing</option><option>Opérations</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Niveau d'éducation</label>
+          <select id="f-edu">
+            <option>Bac</option><option>Bac+2</option><option>Bac+3</option><option>Bac+5</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Voyages d'affaires</label>
+          <select id="f-voy">
+            <option>Jamais</option><option>Rarement</option><option>Souvent</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nombre de projets menés</label><input type="number" id="f-proj" min="0" max="30" value="5" placeholder="5"/></div>
+      </div>
+
+      <button class="btn-predict" onclick="predict()">🔍 Analyser le Risque</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-text">
+          <h3 id="resultTitle"></h3>
+          <p  id="resultDesc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DATASET ─── -->
+  <section id="dataset" class="section">
+    <div class="card">
+      <h2>🗄️ Dataset RH — 800 Employés</h2>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+        <input type="text" id="ds-search" placeholder="🔍 Rechercher..." oninput="filterTable()"
+          style="padding:8px 14px;border:1.5px solid var(--border);border-radius:7px;font-size:.9rem;width:220px;"/>
+        <select id="ds-depart" onchange="filterTable()"
+          style="padding:8px 14px;border:1.5px solid var(--border);border-radius:7px;font-size:.9rem;">
+          <option value="">Tous (Départ)</option>
+          <option value="0">Resté (0)</option>
+          <option value="1">Parti (1)</option>
+        </select>
+        <a id="ds-download" href="static/dataset.csv" download="dataset_rh.csv"
+          style="padding:8px 20px;background:var(--green);color:#fff;border-radius:7px;font-size:.9rem;font-weight:600;text-decoration:none;">
+          ⬇️ Télécharger CSV
+        </a>
+        <span id="ds-count" style="font-size:.85rem;color:var(--muted);"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="ds-table" style="width:100%;border-collapse:collapse;font-size:.82rem;">
+          <thead id="ds-thead"></thead>
+          <tbody id="ds-tbody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:.8rem;color:var(--muted);">Affichage limité aux 200 premières lignes filtrées.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ── Navigation ──────────────────────────────────────────
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Load KPIs & metrics ──────────────────────────────────
+async function loadResults() {
+  try {
+    const r = await fetch('static/results.json').then(x => x.json());
+    document.getElementById('kpi-total').textContent    = r.total_employees;
+    document.getElementById('kpi-attrition').textContent = r.attrition_rate + '%';
+    document.getElementById('kpi-salary').textContent   = r.avg_salary.toLocaleString('fr-MA') + ' MAD';
+    document.getElementById('kpi-age').textContent      = r.avg_age + ' ans';
+    document.getElementById('kpi-satisf').textContent   = r.avg_satisfaction + ' / 4';
+    document.getElementById('kpi-acc').textContent      = (r.accuracy * 100).toFixed(1) + '%';
+
+    document.getElementById('m-acc').textContent  = (r.accuracy  * 100).toFixed(1) + '%';
+    document.getElementById('m-prec').textContent = (r.precision * 100).toFixed(1) + '%';
+    document.getElementById('m-rec').textContent  = (r.recall    * 100).toFixed(1) + '%';
+  } catch(e) {
+    console.warn('results.json not found – using embedded defaults');
+    // fallback defaults
+    document.getElementById('kpi-total').textContent     = '800';
+    document.getElementById('kpi-attrition').textContent = '31.5%';
+    document.getElementById('kpi-salary').textContent    = '9 012 MAD';
+    document.getElementById('kpi-age').textContent       = '40.8 ans';
+    document.getElementById('kpi-satisf').textContent    = '2.5 / 4';
+    document.getElementById('kpi-acc').textContent       = '84.4%';
+    document.getElementById('m-acc').textContent  = '84.4%';
+    document.getElementById('m-prec').textContent = '82.1%';
+    document.getElementById('m-rec').textContent  = '64.0%';
+  }
+}
+loadResults();
+
+// ── Rule-based prediction (mirrors Python model logic) ───
+function predict() {
+  const age  = +document.getElementById('f-age').value;
+  const anc  = +document.getElementById('f-anc').value;
+  const sal  = +document.getElementById('f-sal').value;
+  const hs   = +document.getElementById('f-hs').value;
+  const sat  = +document.getElementById('f-sat').value;
+  const satE = +document.getElementById('f-satE').value;
+  const voy  = document.getElementById('f-voy').value;
+
+  // Risk score matching training logic
+  let risk = 0;
+  if (age  < 30)         risk += 2;
+  if (anc  < 3)          risk += 2;
+  if (sal  < 5000)       risk += 2;
+  if (hs   > 25)         risk += 2;
+  if (sat  < 2)          risk += 3;
+  if (satE < 2)          risk += 2;
+  if (voy === 'Souvent') risk += 2;
+
+  const box   = document.getElementById('resultBox');
+  const icon  = document.getElementById('resultIcon');
+  const title = document.getElementById('resultTitle');
+  const desc  = document.getElementById('resultDesc');
+
+  box.className = 'result-box show';
+
+  if (risk >= 8) {
+    box.classList.add('high');
+    box.classList.remove('low');
+    icon.textContent  = '⚠️';
+    title.textContent = 'Risque ÉLEVÉ d\'attrition';
+    desc.textContent  = `Score de risque : ${risk}/15 — Plusieurs facteurs critiques détectés (satisfaction faible, salaire bas, heures supplémentaires élevées…). Action RH recommandée.`;
+  } else {
+    box.classList.add('low');
+    box.classList.remove('high');
+    icon.textContent  = '✅';
+    title.textContent = 'Risque FAIBLE d\'attrition';
+    desc.textContent  = `Score de risque : ${risk}/15 — Profil stable. Aucun signal d'alerte majeur détecté. Continuer à monitorer la satisfaction.`;
+  }
+}
+// ── Dataset ─────────────────────────────────────────────
+let dsRows = [], dsHeaders = [];
+
+async function loadDataset() {
+  try {
+    const text = await fetch('static/dataset.csv').then(r => r.text());
+    const lines = text.trim().split('\n');
+    dsHeaders = lines[0].split(',');
+    dsRows = lines.slice(1).map(l => l.split(','));
+    buildTableHeader();
+    renderTable(dsRows.slice(0, 200));
+  } catch(e) { console.warn('dataset.csv not found'); }
+}
+
+function buildTableHeader() {
+  const tr = document.createElement('tr');
+  dsHeaders.forEach(h => { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); });
+  document.getElementById('ds-thead').appendChild(tr);
+}
+
+function renderTable(rows) {
+  const tbody = document.getElementById('ds-tbody');
+  tbody.innerHTML = '';
+  rows.forEach(cols => {
+    const tr = document.createElement('tr');
+    cols.forEach((val, i) => {
+      const td = document.createElement('td');
+      td.textContent = val;
+      if (dsHeaders[i] === 'Départ') td.className = val.trim() === '1' ? 'depart-1' : 'depart-0';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  document.getElementById('ds-count').textContent = `${rows.length} ligne(s) affichée(s) sur ${dsRows.length}`;
+}
+
+function filterTable() {
+  const q      = document.getElementById('ds-search').value.toLowerCase();
+  const depart = document.getElementById('ds-depart').value;
+  const dIdx   = dsHeaders.indexOf('Départ');
+  let filtered = dsRows.filter(r => {
+    const matchQ = !q || r.some(v => v.toLowerCase().includes(q));
+    const matchD = !depart || (dIdx >= 0 && r[dIdx].trim() === depart);
+    return matchQ && matchD;
+  });
+  renderTable(filtered.slice(0, 200));
+}
+
+document.querySelector('nav button[onclick*="dataset"]')
+  .addEventListener('click', () => { if (!dsRows.length) loadDataset(); });
+</script>
+
+</body>
+</html>
